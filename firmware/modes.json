@@ -1,0 +1,259 @@
+{
+  "mode_count": 42,
+  "default_mode": 41,
+  "modes": [
+    {
+      "mode": 0,
+      "name": "Base",
+      "dimension": "Base",
+      "kind": "base"
+    },
+    {
+      "mode": 1,
+      "name": "BR-never-noflip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 2,
+      "name": "BR-always-noflip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 3,
+      "name": "BR-random25-noflip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 4,
+      "name": "BR-random50-noflip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 5,
+      "name": "BR-random75-noflip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 6,
+      "name": "BR-never-flip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 7,
+      "name": "BR-always-flip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 8,
+      "name": "BR-random25-flip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 9,
+      "name": "BR-random50-flip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 10,
+      "name": "BR-random75-flip",
+      "dimension": "BR",
+      "kind": "branch"
+    },
+    {
+      "mode": 11,
+      "name": "TIME-delay00-burst16",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 12,
+      "name": "TIME-delay04-burst16",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 13,
+      "name": "TIME-delay08-burst16",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 14,
+      "name": "TIME-firstP12",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 15,
+      "name": "TIME-lastP12",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 16,
+      "name": "TIME-whole",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 17,
+      "name": "TIME-middle",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 18,
+      "name": "TIME-NOP40",
+      "dimension": "TIME",
+      "kind": "timing"
+    },
+    {
+      "mode": 19,
+      "name": "REG-xor-fixed",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 20,
+      "name": "REG-xor-rotate4",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 21,
+      "name": "REG-add-fixed",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 22,
+      "name": "REG-add-rotate4",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 23,
+      "name": "REG-dependency1",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 24,
+      "name": "REG-dependency2",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 25,
+      "name": "REG-dependency4",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 26,
+      "name": "REG-dependency8",
+      "dimension": "REG",
+      "kind": "register"
+    },
+    {
+      "mode": 27,
+      "name": "MEM-lw-fixed",
+      "dimension": "MEM",
+      "kind": "memory"
+    },
+    {
+      "mode": 28,
+      "name": "MEM-lw-sequential",
+      "dimension": "MEM",
+      "kind": "memory"
+    },
+    {
+      "mode": 29,
+      "name": "MEM-lw-random",
+      "dimension": "MEM",
+      "kind": "memory"
+    },
+    {
+      "mode": 30,
+      "name": "MEM-sw-fixed",
+      "dimension": "MEM",
+      "kind": "memory"
+    },
+    {
+      "mode": 31,
+      "name": "MEM-sw-sequential",
+      "dimension": "MEM",
+      "kind": "memory"
+    },
+    {
+      "mode": 32,
+      "name": "MEM-sw-random",
+      "dimension": "MEM",
+      "kind": "memory"
+    },
+    {
+      "mode": 33,
+      "name": "FETCH-unroll32",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 34,
+      "name": "FETCH-loop32",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 35,
+      "name": "FETCH-jump-gap32",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 36,
+      "name": "FETCH-jump-gap128",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 37,
+      "name": "FETCH-align00",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 38,
+      "name": "FETCH-align04",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 39,
+      "name": "FETCH-align16",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 40,
+      "name": "FETCH-align32",
+      "dimension": "FETCH",
+      "kind": "layout"
+    },
+    {
+      "mode": 41,
+      "name": "Direct-blocking tight",
+      "dimension": "Base",
+      "kind": "direct",
+      "description": "Old tight START followed immediately by blocking ciphertext read, without pre-START settling NOPs."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "config": "tight RV32IM RSRS_CEP, 16 KiB TCM, 16-bit FIFO host; 41 CPU modes plus direct blocking",
+  "source_sha256": {
+    "scripts/build_firmware.py": "54137d60906ec80609fefb0b984423edb7cdd277f193da7f77f253ffe3d61109",
+    "firmware/ascon/Makefile": "18881c1ebcb252fffeb4fec74c6b4a7bf9e4616d092f6359a26db8f02a2cee38",
+    "firmware/ascon/firmware.mk": "2de512bb8481596a54e3faded84aef2a83789013288cd81a1d6f7c70cc0f5dc5",
+    "firmware/ascon/protocol.h": "32525fc657e75a6b6f89ee5ec24d224ada2e60c05adfbf3ea4c7b4c6c996592a",
+    "firmware/ascon/main.c": "17d68b00c40401cd31e07f363f92a7434518bcb3fbe0588deec4d0cef7a3b6f4",
+    "firmware/ascon/noise_cases.inc": "0636cdcccc83e881b9e4601989390c1d62844f895b2e163846b268d9244af9da",
+    "firmware/sdk/build.mk": "c327329b2b1728e5dfba460519a1e7a6b09843f5d5b72e555d5b17e3626a7375",
+    "firmware/sdk/vex.S": "bd77da9a52ac41d3a863b2f149e6dd368c8cc9e3931fc74775332615aafa6faa",
+    "firmware/sdk/vex.ld": "4d660efe735ec80aa8291f2367ff76419dfbcf56958d5fee718d1c11959b5417"
+  },
+  "artifacts_sha256": {
+    "ascon.elf": "ba12fd25863e7b4935e28ffaee1f458ce52b624161a5cf3646c13e82a0e969c3",
+    "ascon.bin": "75f799690ca72e5b57439b8822d6f223ffa6273a77d511d91f78950c6880fa0e",
+    "ascon0.mem": "5456292427944d6937e2829033379a3371478ee7c6372ad9984b20b17f706ccb",
+    "ascon1.mem": "21ce538d6c4e0e3a747892febe526f642b2868d61338ea6327309ebfa576595e",
+    "ascon2.mem": "e2cf3de2d45874bf2174f2947a6cb4a0cf94e6ea761ee8c56d80aed35c5efd1f",
+    "ascon3.mem": "3ddcc15ec5bb5f1a375e0400f803297639f0ea83837044cc0a6cb31f78cd0346"
+  }
+}

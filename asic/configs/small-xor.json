@@ -1,0 +1,15 @@
+{
+  "DESIGN_NAME": "top_riscv_ascon",
+  "VERILOG_FILES": [
+    "VexRiscvAscon.v",
+    "top_riscv_ascon.sv",
+    "component.sv",
+    "ascon_rsrs_cep.sv"
+  ],
+  "CLOCK_PORT": "lbus_clkn",
+  "CLOCK_PERIOD": 41.666666666666664,
+  "USE_SLANG": true,
+  "SYNTH_STRATEGY": "AREA 0",
+  "SYNTH_SIZING": true,
+  "SYNTH_EXCLUDED_CELL_FILE": "no_synth.cells"
+}

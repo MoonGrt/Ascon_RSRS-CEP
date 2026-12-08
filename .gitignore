@@ -1,0 +1,8 @@
+*__pycache__*
+/.Xil/
+/tmp/
+/build/
+/scripts/spinal/target/
+/scripts/spinal/project/target/
+clockInfo.txt
+vivado*
