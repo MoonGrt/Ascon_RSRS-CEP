@@ -1,0 +1,226 @@
+{
+  "archive_version": 7,
+  "variants": [
+    "baseline",
+    "simple_noise",
+    "simple_stall",
+    "rsrs",
+    "rsrs_cep"
+  ],
+  "files": {
+    "prebuild/firmware/ascon0.mem": "5456292427944d6937e2829033379a3371478ee7c6372ad9984b20b17f706ccb",
+    "prebuild/firmware/ascon1.mem": "21ce538d6c4e0e3a747892febe526f642b2868d61338ea6327309ebfa576595e",
+    "prebuild/firmware/ascon2.mem": "e2cf3de2d45874bf2174f2947a6cb4a0cf94e6ea761ee8c56d80aed35c5efd1f",
+    "prebuild/firmware/ascon3.mem": "3ddcc15ec5bb5f1a375e0400f803297639f0ea83837044cc0a6cb31f78cd0346",
+    "rtl/clock/clk_wiz_24_to_240.v": "3b3f1299ab1131f91847869f2f8a07d7ddaeae6496d7023b0ba9e5e0b5f32f0b",
+    "rtl/clock/clk_wiz_24_to_240_clk_wiz.v": "faf87182b386fdb4c4c0d8b4ee6a6c2a8ea6897f8cbd879a8fd79b6391ed6cd1",
+    "rtl/config/clock.xdc": "a60a39e54857bea5b6b4cf45fda2095d5c788b505204dfa2b43c45e3bc9ca4e1",
+    "rtl/config/no_synth.cells": "7ea3f01cff805912e4d456ef52d85729ad9c271c509ffe30e2da3bdb24b0ae08",
+    "rtl/config/sasebo_giii.xdc": "71e746ce4c90392f1940227a7bcd3a892549b710b05baa8dc59937322a938a28",
+    "rtl/spinal/AsconSoc.scala": "275b7345c2a4868546f5d68849a9946326f276c2d23e0141294dea1481e52cd1",
+    "rtl/spinal/AsconTight.scala": "4ae4b37cbe0ceb710f876c82eb7680119def4a993838923eca0cfd24cec91b08",
+    "rtl/verilog/ascon/ascon_baseline.sv": "5fdc0028b00966014fddbef21fde740d7430cbd0b9f84208b0e90a311c56e9db",
+    "rtl/verilog/ascon/ascon_rsrs.sv": "8d05356401d476f1c71e01cc59921977b28f84095240ed80999e187aa7101b8a",
+    "rtl/verilog/ascon/ascon_rsrs_cep.sv": "b72268962bf1445ceb056969313757e4133f457ade53f2507533680ca8301816",
+    "rtl/verilog/ascon/ascon_simple_noise.sv": "f9afb5578d3438b470878c25222ffb96072a6aaba92d0b372af82766529ec3cd",
+    "rtl/verilog/ascon/ascon_simple_stall.sv": "cdfbd00749f629165e2b801d58e6a8942ec415c9db3b056963be0dfaa828de25",
+    "rtl/verilog/ascon/component.sv": "9eebc434fb8bd72a541f9ab6b9519efc13e3f9a4ab415f8d6858d89edf954ba2",
+    "rtl/verilog/lbus.sv": "685984a72766126027336d4f488fdf5e43514aea239c6fe599e48e22d493339c",
+    "rtl/verilog/top_asic.sv": "d6ee6dbd76f50b675e50ae5a7e47b2fe43d869ea414d69aeaed38040b7684824",
+    "rtl/verilog/top_fpga.sv": "31e14f54e1b5d492d23bee1c8c172038336710f22424c0c44c6c15a0e4e8b392",
+    "scripts/asic_area.py": "9a85a47a5b09cb2a5bc17a68d798a643efb873195520b6b3c2f0bd1fe5381588",
+    "scripts/build_firmware.py": "099eb7da71d7a6b0943d324e9dac01b11c463985cfcd97b8e9a310645f78b783",
+    "scripts/build_soc.py": "4d396fadfe307a4aa492bc4dd0cc931db0ccfe1e165b276cdc3a2dd1cda243f0",
+    "scripts/fpga_area.py": "78bd1041d220cac1e957825d1850760f64347f467999720a808390d30ca422e3",
+    "scripts/reproduce.py": "d9560a2aadb9652354c0e9a7b9290cb7d236f8a4cd83285eeafac197f2f5ad6c",
+    "scripts/route.tcl": "9014277f1f76f03791af64b789a424d9c702cf11be57628859b052bc24891903",
+    "scripts/spinal/README.md": "b48fcc00fe80496afa8f6358c08e9e3596169f2637ad08837c4f6951b986a1bb",
+    "scripts/spinal/build.sbt": "c00929767d4c79de0ec70659181db452b31cf0ae3ed8e6e29fb444fa7c3ad3fe",
+    "scripts/spinal/generate.sh": "1e1e2c2be0e926b083c6c08e3018116da2d836edf8e7890d4c3874fe9e39efb1",
+    "scripts/spinal/project/build.properties": "b0ed4c2595135af38cd862ddc2e7293714be64ba3ea084990c7136f3d70b14c7",
+    "scripts/spinal/vexriscv/Pipeline.scala": "adc211106f0288cf8815120d935f786eeeefe596e1da3ceba57241c45567eaeb",
+    "scripts/spinal/vexriscv/Riscv.scala": "1fc7dee8b93de939950e20d02620c90cee329529a8fe81a9749d84d7d658bed1",
+    "scripts/spinal/vexriscv/Services.scala": "9bc2a71c77958461285990be2187367134db5a2ea33ea8fab39a0585b4c96321",
+    "scripts/spinal/vexriscv/Stage.scala": "0d8210ce9fbcdb3e8f320a9864b1f527701dc99e9306ae4d908bfe4cf2b9ec3d",
+    "scripts/spinal/vexriscv/VexRiscv.scala": "46f33ef67ab301f273373077340242af97270b27ee5b29f06fa7a762f9c4fd2b",
+    "scripts/spinal/vexriscv/demo/GenFull.scala": "b867fa5fb066d6bc848988ba0f8706a365a386f22c23e3b2312ac389f247f53e",
+    "scripts/spinal/vexriscv/ip/DataCache.scala": "ab2ca91fd3b95700188a3efbe3eeb37a3f4f0dc0ea9d1f773a7dda545a803fb0",
+    "scripts/spinal/vexriscv/ip/InstructionCache.scala": "6921cb868487164992b3e3edb51486f132524c02a8bfb9ac8c912eb97768e616",
+    "scripts/spinal/vexriscv/ip/fpu/FpuCore.scala": "483044877fa7c071fa1ae071c16ab1d4190a1621afe5e6bc7cce6e26d55a60be",
+    "scripts/spinal/vexriscv/ip/fpu/FpuDiv.scala": "e780859ee215e286fb811f5a0149a8b14a0344285bd69bf1e2e2291f489868ab",
+    "scripts/spinal/vexriscv/ip/fpu/FpuSqrt.scala": "7894226aabf5e542854daddf51eec6692e92bd6e48d09a51f475d5dcac7154f2",
+    "scripts/spinal/vexriscv/ip/fpu/Interface.scala": "c066e5db3bda6bc296cfe45b39b059f2f683131d349870273662f1a976b5e2fd",
+    "scripts/spinal/vexriscv/plugin/BranchPlugin.scala": "6f5a7918f9be409aa0a4085325eb5f97b85b62ef4907ea241f082836b3cf1e86",
+    "scripts/spinal/vexriscv/plugin/CsrPlugin.scala": "a34e00226d38e15deeb17cc0f9057cb8a9ffd46b5961cc9ebb3a0140846f343c",
+    "scripts/spinal/vexriscv/plugin/DBusCachedPlugin.scala": "a1ef4fc68539f1e1c5ff2669d4d8e14a638e88b27208e5d19db909f621521193",
+    "scripts/spinal/vexriscv/plugin/DBusSimplePlugin.scala": "97123cb29cbd7b76524f210e8eaa7b19cafe9f53bd7178b934ebe4ae647245d8",
+    "scripts/spinal/vexriscv/plugin/DebugPlugin.scala": "387edb9fe64fec2d8d4285582fe3322fcd8b93c901971cf73dd4be34dce519d0",
+    "scripts/spinal/vexriscv/plugin/DecoderSimplePlugin.scala": "09dd76fb7d3b94dcfa76801ccdb9a342f9a833438f977f39579185cdf44e9a0a",
+    "scripts/spinal/vexriscv/plugin/DivPlugin.scala": "ecebc3ee6b970be073aaa935a4629196e70964f46c97c05de0a078a9446f9b5d",
+    "scripts/spinal/vexriscv/plugin/Fetcher.scala": "b5022f930e8cfb08fe54d100975cc335b4ae09b83bc4c30c5d3028f0fe8adfd5",
+    "scripts/spinal/vexriscv/plugin/FpuPlugin.scala": "aeaec6cfaa3346cbf9b5cb22f775a19dbbe6d19ad6e4edf06fc0d5df71c01455",
+    "scripts/spinal/vexriscv/plugin/HazardSimplePlugin.scala": "04b8481534413c280100c3f192ef3b6bc532dc8bc98b2b134fec557ca2a598b0",
+    "scripts/spinal/vexriscv/plugin/IBusCachedPlugin.scala": "9a4e564d352ac09a3152aec284c686ff8ac3b3ca066d2b776961f51ea1b427c3",
+    "scripts/spinal/vexriscv/plugin/IBusSimplePlugin.scala": "d8dfb93b68e3a54b00cbc95590add1297a8b8b6ed4f41cd50649199600a46d1a",
+    "scripts/spinal/vexriscv/plugin/IntAluPlugin.scala": "5562f0b3923b53861d4d29ca15a8e1b29950652f435c322921da67da89e29223",
+    "scripts/spinal/vexriscv/plugin/MemoryTranslatorPlugin.scala": "5abf6d95e6d25ef7084bd0988bc7ccbc90c6b9f2d74fb351f1ed10a8ab5652ba",
+    "scripts/spinal/vexriscv/plugin/Misc.scala": "2f20124889224d9c38414aed3db727a60ad32f1b677373c4a317deb258c84d16",
+    "scripts/spinal/vexriscv/plugin/MmuPlugin.scala": "275a7276585c919108755227a9e0a3c83effa50ac01d1ec99efcb48ceb13944a",
+    "scripts/spinal/vexriscv/plugin/MulDivIterativePlugin.scala": "a9170da794e63f2927e250da07ff3e27d9b6dad53830c7e891e5d54813c4c922",
+    "scripts/spinal/vexriscv/plugin/MulPlugin.scala": "050afe5d0b09a96d6a6698827b3f1da0381d94033d4db7972d790590178651e3",
+    "scripts/spinal/vexriscv/plugin/Plugin.scala": "8b666fdda181e408ec67fb3d12b8e29dfe73ffddac16f7a6a2df1aac14c5fca9",
+    "scripts/spinal/vexriscv/plugin/RegFilePlugin.scala": "01eb23f2af97c2c3491ae5897ddf6c1725ff841dd0b8f81c65a5091981f64ccb",
+    "scripts/spinal/vexriscv/plugin/ShiftPlugins.scala": "6601ea67c8926ed0cb0ec6c83a6a7b8d056475c9e19cf484bc1458f640aba057",
+    "scripts/spinal/vexriscv/plugin/SrcPlugin.scala": "726492033173bb3e731da7fa6374ae510db2b13c4916e84a224d467586dd0c17",
+    "scripts/spinal/vexriscv/plugin/YamlPlugin.scala": "9cfafe0111c92a6c8f7bf722e604357c2aeeee9061e765889b0beccc51383183"
+  },
+  "expected": {
+    "fpga_stage": "postroute",
+    "asic_stage": "yosys_mapped_preplacement",
+    "rows": [
+      {
+        "variant": "baseline",
+        "fpga_bare": {
+          "LUT": 1224,
+          "FF": 460,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 363.5
+        },
+        "fpga_soc": {
+          "LUT": 2707,
+          "FF": 1409,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 852.875
+        },
+        "asic_bare": {
+          "um2": 42369.3856,
+          "kge": 11.287666666666667
+        },
+        "asic_soc": {
+          "um2": 176855.8688,
+          "kge": 47.11633333333334
+        },
+        "core_source_sha256": "5fdc0028b00966014fddbef21fde740d7430cbd0b9f84208b0e90a311c56e9db"
+      },
+      {
+        "variant": "simple_noise",
+        "fpga_bare": {
+          "LUT": 1223,
+          "FF": 620,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 383.25
+        },
+        "fpga_soc": {
+          "LUT": 2703,
+          "FF": 1569,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 871.875
+        },
+        "asic_bare": {
+          "um2": 47092.6656,
+          "kge": 12.546000000000001
+        },
+        "asic_soc": {
+          "um2": 182022.0736,
+          "kge": 48.49266666666667
+        },
+        "core_source_sha256": "f9afb5578d3438b470878c25222ffb96072a6aaba92d0b372af82766529ec3cd"
+      },
+      {
+        "variant": "simple_stall",
+        "fpga_bare": {
+          "LUT": 1201,
+          "FF": 501,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 362.875
+        },
+        "fpga_soc": {
+          "LUT": 2852,
+          "FF": 1450,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 894.25
+        },
+        "asic_bare": {
+          "um2": 52135.0016,
+          "kge": 13.889333333333335
+        },
+        "asic_soc": {
+          "um2": 182118.416,
+          "kge": 48.51833333333333
+        },
+        "core_source_sha256": "cdfbd00749f629165e2b801d58e6a8942ec415c9db3b056963be0dfaa828de25"
+      },
+      {
+        "variant": "rsrs",
+        "fpga_bare": {
+          "LUT": 1548,
+          "FF": 521,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 452.125
+        },
+        "fpga_soc": {
+          "LUT": 3232,
+          "FF": 1470,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 991.75
+        },
+        "asic_bare": {
+          "um2": 56654.336,
+          "kge": 15.093333333333334
+        },
+        "asic_soc": {
+          "um2": 191248.4224,
+          "kge": 50.95066666666667
+        },
+        "core_source_sha256": "8d05356401d476f1c71e01cc59921977b28f84095240ed80999e187aa7101b8a"
+      },
+      {
+        "variant": "rsrs_cep",
+        "fpga_bare": {
+          "LUT": 1569,
+          "FF": 556,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 461.75
+        },
+        "fpga_soc": {
+          "LUT": 3241,
+          "FF": 1506,
+          "RAMB36": 0,
+          "RAMB18": 0,
+          "DSP": 0,
+          "equivalent_area": 998.5
+        },
+        "asic_bare": {
+          "um2": 57802.9376,
+          "kge": 15.399333333333333
+        },
+        "asic_soc": {
+          "um2": 191586.2464,
+          "kge": 51.04066666666667
+        },
+        "core_source_sha256": "b72268962bf1445ceb056969313757e4133f457ade53f2507533680ca8301816"
+      }
+    ],
+    "spinal_full_sha256": "767aea5e2178f7734d57f024b7fc3dbff4d4c77acd0174a5d655f8d5e7e6cdfd",
+    "spinal_extracted_sha256": "53478f48f028a703dc7055ef6b514c68ddda6905ff50fa0da864a7523cdf98dc",
+    "spinal_fpga_top_sha256": "be13b2cab21329fb22eb47c86becc754a8f03ad3ccaa77f3c81a7e451b63d500"
+  }
+}

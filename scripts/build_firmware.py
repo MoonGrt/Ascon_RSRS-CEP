@@ -56,16 +56,16 @@ def main() -> None:
     parser.add_argument("--require-frozen-match", action="store_true",
                         help="fail if the four lanes differ from installed prebuilt")
     parser.add_argument("--install-prebuilt", action="store_true",
-                        help="replace firmware/prebuilt after a successful build")
+                        help="replace prebuild/firmware after a successful build")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     if args.install_prebuilt and args.require_frozen_match:
         parser.error("--install-prebuilt and --require-frozen-match are mutually exclusive")
     out = args.out.expanduser().resolve()
-    prebuilt = PACKAGE / "firmware/prebuilt"
+    prebuilt = PACKAGE / "prebuild/firmware"
     if out == prebuilt.resolve():
-        parser.error("--out must be a build directory, not firmware/prebuilt")
+        parser.error("--out must be a build directory, not prebuild/firmware")
     out.mkdir(parents=True, exist_ok=True)
     compiler_root = toolchain_dir(args.toolchain_dir)
     command = ["make", "-C", str(FIRMWARE), "-j", str(args.jobs), "all",

@@ -1,175 +1,103 @@
-# RSRS_CEP
+# ASCON area archive
 
-## Contents
+This directory contains five ASCON core variants, the SpinalHDL source used to
+generate their RISC-V SoC, the shared VexRiscv library, and scripts to
+reproduce the 20 FPGA/ASIC results summarized below.
+No RTL or Scala source is read from the parent repository.
 
-- `fpga/rtl/` and `asic/rtl/`: platform SpinalHDL and bare RSRS_CEP cores,
-  shared components, complete SoC top and LBUS sources, updated for 16 KiB TCM.
-  The tight SoC adapts its fixed 128-bit key, nonce, AD, and plaintext banks
-  to the bare core's streamed input and output interface.
-- `scripts/spinal/vexriscv/`: one shared VexRiscv source tree for both platforms.
-- `firmware/ascon/` and `firmware/sdk/`: the unified CPU activity firmware
-  and linker/startup files.
-- `firmware/prebuilt/ascon{0,1,2,3}.mem`: four byte lanes for the 16 KiB TCM.
-- `firmware/modes.json`: mode numbers and names for host-side selection.
-- `fpga/config/clock.xdc`: FPGA clock constraint.
-- `asic/configs/`: ASIC synthesis configurations and excluded-cell list.
-- `build/`: generated RTL, object files, simulation logs, and tool caches.
+## Source layout
 
-The generated area source sets externalize the host link and TCM arrays. The
-FPGA area top retains IBUF/BUFG clock primitives; the extracted ASIC area top
-connects its clock port directly. Both platforms regenerate from their own `rtl/` tree and the
-unified firmware.
+| Path | Contents |
+|---|---|
+| `rtl/verilog/ascon/ascon_*.sv` | Five measured core variants |
+| `rtl/verilog/ascon/component.sv` | Shared ASCON components |
+| `rtl/spinal/AsconSoc.scala`, `AsconTight.scala` | Tight RV32IM SoC generator |
+| `scripts/spinal/vexriscv/` | Shared VexRiscv Scala library |
+| `scripts/build_soc.py` | Generates and extracts the SoC from Scala for every area run |
+| `rtl/verilog/lbus.sv`, `top_fpga.sv`, `top_asic.sv` | Inputs for rebuilding the SoC |
+| `rtl/clock/`, `rtl/config/` | Clocks, constraints, and ASIC cell exclusions |
+| `prebuild/firmware/ascon{0,1,2,3}.mem` | Frozen 16 KiB TCM firmware image |
+| `prebuild/fpga/{baseline,simple_noise,simple_stall,rsrs,rsrs_cep}.bit` | Five routed direct-LBUS SASEBO bitstreams |
+| `scripts/fpga_trace/` | Measured trace capture from prebuilt bitstreams |
+| `scripts/asic_trace/` | Routed ASIC Icarus/OpenROAD power-trace H5 workflow |
+| `reference/` | Single NIST C reference used for capture verification |
 
-The FPGA RSRS_CEP bare core uses `clk, hclk, rst, en, last, key, idata, ivalid,
-iready, busy, done, ovalid, odata`. A start pulse on `en` while `busy=0`
-supplies the 128-bit nonce on `idata`. AD and plaintext then use
-`ivalid && iready` for each input beat. A beat with `last=0` holds 16 bytes;
-the last beat uses `last=1` and `idata[3:0]` to specify 0–15 valid bytes.
-A full 128-bit AD or plaintext segment sends its full beat followed by an
-empty terminal beat with count zero. `ovalid` marks each ciphertext beat and
-the final 128-bit tag; `done` is asserted with the tag. `busy` stays high for
-the complete transaction, and `key` must remain stable until `done`. For a
-short ciphertext beat, unused low bytes of `odata` are zero. Both variants
-require a phase-locked 10× `hclk`; the ASIC SoC exposes it as an external input.
-Existing LBUS
-and firmware commands still use
-16-byte AD and plaintext and read separate ciphertext and tag banks.
+The Spinal generator produces the SoC wrapper. Each area job then selects
+one of the five `ascon_*.sv` files and gives it the black box's expected
+`ascon_rsrs_cep.sv` filename. FPGA SoC area includes the top and clock wizard;
+ASIC SoC area measures `VexRiscvAscon` with the ASIC register-file mapping.
+Bare core and SoC results are separate.
 
-On FPGA, the core reads `en`, `ivalid`, `last`, and `idata` directly on a
-fixed early core edge, one `hclk` tick before the following `clk` rising edge.
-Keep these inputs stable before that edge and through the `clk` handshake.
-The core reports `busy` until its clock phase is ready after reset. Ciphertext
-and tag use a registered output mailbox. In split linear rounds, x4 takes
-the real diffusion result on the final S-box beat; a four-bit mask schedules
-the x0–x3 writes. The ASIC RSRS_CEP bare core uses the same `busy` port.
+## Direct-LBUS bitstreams and capture
 
-The FPGA area variant keeps the LFSR dummy input on 14 of 64 bits in each
-uncommitted x0–x3 linear word. The other bits carry the real state into the
-diffusion circuit; committed words still use all 64 real bits. S-box dummy
-inputs and the random S-box/writeback schedules are unchanged. This reduces
-random switching in unused linear work, so its side-channel effect needs
-separate measurement before treating it as equivalent protection.
+The five ready-to-program bitstreams, source hashes, NIST checks and routed
+timing values are in `prebuild/fpga/manifest.json`. They were built from the
+five cores in this archive. The build freezes a two-stage 24 MHz reset release
+in its LBUS adapter; it does not change the core RTL. See
+`scripts/fpga_trace/README.md` for the capture command. The
+archived campaign requests 500,000 random traces for baseline, simple_noise
+and simple_stall, and 20,000,000 random traces for rsrs and rsrs_cep; each
+also requests 10,000 fixed traces. It has not been launched from this archive.
 
-## Build firmware from source
+## Rebuild the SoC from Scala
 
-The firmware build needs GNU make and an external `riscv64-unknown-elf` GCC
-toolchain. From this directory, run:
+Requires JDK 8, sbt 1.6.0, SpinalHDL dependencies (declared in
+`scripts/spinal/build.sbt`), and Python 3. From this directory:
 
 ```sh
-python3 scripts/build_firmware.py \
-  --toolchain-dir "$(realpath ../../tools/toolchain)" \
-  --out build/firmware-from-source \
-  --install-prebuilt
+export JAVA_HOME=/path/to/jdk8
+export SBT_BIN=/path/to/sbt
+python3 scripts/build_soc.py --work /path/to/fresh-build/soc --verify-expected
 ```
 
-This compiles one tight RV32IM image containing the B3 experiment's 41 CPU
-activity modes (0–40) and the older direct blocking mode (41). The command
-installs its ELF, binary, and four byte lanes into `firmware/prebuilt/` after
-checking that the image fits the 16 KiB TCM. The current image occupies
-12,080 bytes including `.bss` and the 1 KiB stack. Use `--require-frozen-match` on
-later builds to compare against the installed prebuilt. After moving the
-package, pass an installed RISC-V toolchain or put it on `PATH`.
+`--verify-expected` compares regenerated SoC hashes with `manifest.json`.
+The script only strips Spinal's Git checkout comment; it does not change HDL
+logic. `summary.json` records the
+hashes. `--platform fpga` or `--platform asic` limits generation to one target.
+The VexRiscv library stays in `scripts/spinal/vexriscv/` and is compiled with
+the two files in `rtl/spinal/`.
 
-The 16-bit host link accepts these 32-bit words:
+## Reproduce the 20 area values
 
-| Command | Follow-up word | Reply |
-|---|---|---|
-| `0xa5020000` INFO | none | `0x5a020000`, magic, version, current mode, current seed |
-| `0xa5030000` SET_SEED | seed | `0x5a030000`, seed |
-| `0xa5040000` SET_MODE | mode 0–41 | `0x5a040000`, mode |
-| `0xa5010000` AEAD | key, nonce, AD, plaintext (16 bytes each) | `0x5a000000`, ciphertext, tag |
-
-Mode 41 is the default after reset. Mode 0 retains B3's pre-START settling
-instructions, while mode 41 places START next to the blocking result read.
-Each mode selection recomputes the independently seeded CPU activity inputs.
-
-## Regenerate the SoC from Spinal
-
-Requirements: JDK 8, sbt 1.6.0, SpinalHDL 1.13.0 dependencies, and Python 3.
-Set `JAVA_HOME` and `SBT_BIN` if they are not on the default tool path. In
-this checkout the bundled tools are under the parent repository's `tools/`,
-but the package does not read its source tree.
-
-From this directory:
+Requires Vivado 2025.2 and LibreLane with SKY130A/sky130_fd_sc_hd. Choose a
+fresh output directory:
 
 ```sh
-JAVA_HOME="$(realpath ../../tools/java)" \
-SBT_BIN="$(realpath ../../tools/sbt/bin/sbt)" \
-python3 scripts/regenerate_soc.py --work build/rsrs-cep-regenerated
+export JAVA_HOME=/path/to/jdk8
+export SBT_BIN=/path/to/sbt
+python3 scripts/reproduce.py \
+  --work /path/to/fresh-build/full-area \
+  --vivado /path/to/vivado \
+  --librelane-install /path/to/LibreLane3
 ```
 
-To use freshly built firmware, append
-`--firmware-prefix build/firmware-from-source/ascon`.
+The command always rebuilds and checks the Spinal SoC, then measures five bare cores
+and five SoCs on each technology. It writes `result.json` and fails if any
+area differs from `manifest.json`. `--flow fpga` or `--flow asic` runs only one
+technology. The area scripts receive the generated SoC files from this run;
+no generated SoC netlist is stored in `rtl/`. External tools and the PDK are
+required; source files are bundled here.
 
-The command generates the complete SoC through Spinal, then makes both
-host/TCM-externalized source sets in `<work>/fpga/` and `<work>/asic/`.
-Its `summary.json` records source and firmware hashes. Choose a fresh
-`--work` directory for each run. After moving the package elsewhere, use an
-installed JDK/sbt and any writable build path.
+FPGA area is post-route LUT/FF on `xc7k160tfbg676-1` at 24 MHz. ASIC area is
+mapped, pre-placement SKY130 HD cell area, expressed as µm² and kGE. Expected
+results and input hashes are in `manifest.json`.
 
-`build_soc.py` regenerates the selected platform's source when `--source` is
-omitted. To reuse existing extracted files, pass `--source /path/to/regenerated/fpga`
-or `--source /path/to/regenerated/asic`.
+`scripts/build_soc.py` only generates the SoC source; `scripts/reproduce.py`
+runs the FPGA/ASIC area measurements and checks all 20 results.
 
-To generate only one platform's full SoC, run
-`./scripts/spinal/generate.sh <fpga|asic> [output-dir] [firmware-prefix]`.
-It uses the selected platform's `rtl/` tree and the tight RV32IM
-configuration, 16 KiB TCM, 24 MHz, FIFO host interface, four-bit iterative
-multiply/divide, and the recorded RSRS_CEP seed. The default output is the
-package's `build/<platform>/generated/`.
+## Full area rerun
 
-## Build the regenerated area source sets
+Current five ASCON variants were frozen and rerun as bare cores and RISC-V SoCs on both flows (20 results).
+Vivado uses xc7k160tfbg676-1, 24 MHz, default branch, post-route utilization. LibreLane uses SKY130A/sky130_fd_sc_hd, 24 MHz, small-xor profile, `ASCON_ASIC` branch, mapped pre-placement area.
+The FPGA SoC top is `top_riscv_ascon`; the ASIC SoC top is `VexRiscvAscon`. Both externalize TCM and host. Values across technologies are not directly comparable.
 
-FPGA requires Vivado 2025.2 on `PATH` or `VIVADO`:
+| Design | FPGA bare LUT / FF | FPGA bare equiv. | FPGA SoC LUT / FF | FPGA SoC equiv. | ASIC bare | ASIC SoC |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline | 1,224 / 460 | 363.500 | 2,707 / 1,409 | 852.875 | 11.288 kGE | 47.116 kGE |
+| simple_noise | 1,223 / 620 | 383.250 | 2,703 / 1,569 | 871.875 | 12.546 kGE | 48.493 kGE |
+| simple_stall | 1,226 / 501 | 369.125 | 2,852 / 1,450 | 894.250 | 13.889 kGE | 48.518 kGE |
+| rsrs | 1,548 / 521 | 452.125 | 3,232 / 1,470 | 991.750 | 15.093 kGE | 50.951 kGE |
+| rsrs_cep | 1,569 / 556 | 461.750 | 3,241 / 1,506 | 998.500 | 15.399 kGE | 51.041 kGE |
 
-```sh
-python3 scripts/build_soc.py fpga --mode normal \
-  --work build/rsrs-cep-fpga-normal
-```
-
-The FPGA mode `area` uses `scripts/fpga-compact-area-high.tcl` in `soc` mode with Vivado
-`AreaOptimized_high` synthesis, `ExploreArea` logic optimization, and a
-24-thread limit. The target is `xc7k160tfbg676-1` at 24 MHz; the script reports
-post-route LUT and FF. It also accepts the extracted source and output
-directories directly:
-
-```sh
-vivado -mode batch -nojournal -nolog \
-  -source scripts/fpga-compact-area-high.tcl \
-  -tclargs soc build/rsrs-cep-regenerated/fpga build/fpga-soc-area
-```
-
-For the FPGA RSRS_CEP bare core, use the same script's two-argument form from
-this directory:
-
-```sh
-vivado -mode batch -nojournal -nolog \
-  -source scripts/fpga-compact-area-high.tcl \
-  -tclargs fpga/rtl/verilog/ascon build/fpga-bare-area
-```
-
-Both modes write synthesis, routed utilization, timing, and checkpoint files
-under the selected `build/` output directory. The bare mode also writes a CDC
-report; the SoC mode writes a DRC report.
-
-ASIC requires LibreLane and SKY130A with the `sky130_fd_sc_hd` library:
-
-```sh
-python3 scripts/build_asic_area.py \
-  --work build/asic-area-repro
-```
-
-This single command regenerates the ASIC SoC and measures both the RSRS_CEP bare
-core and the RISC-V + RSRS_CEP SoC with `small-xor`. It discovers the bundled
-tools and local PDK; use `--pdk-root`, `--launcher`, `--sbt-bin`, and
-`--java-home` on another machine. Optional `--expect-bare-um2` and
-`--expect-soc-um2` check a previously measured area. Results, source snapshots,
-input hashes, configs, commands, and logs are saved below the fresh `--work`
-directory. `scripts/build_soc.py asic` also defaults to `small-xor`; pass
-`--mode stock` for the unfiltered library mapping. These are mapped standard
-cell areas before placement and clock tree synthesis, with the 10× `hclk`
-unconstrained.
-
-Both tight SoCs use the same CTRL, KEY, and DATA instruction register map.
-The bundled firmware passes all 42 NIST-backed modes in FPGA and ASIC SoC
-simulation.
+FPGA equivalent area = LUT/4 + FF/8; it is a comparison index, not physical area. ASIC kGE uses SKY130 HD NAND2 area 3.7536 µm².
+All 10 FPGA and 10 ASIC runs completed. For every variant and target, both flows froze the current core source with the same SHA-256; the shared component source also matched.

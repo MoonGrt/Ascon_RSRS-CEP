@@ -1,7 +1,7 @@
 val bundleRoot = file("../..").getCanonicalFile
 val platform = sys.env.getOrElse("ASCON_PLATFORM",
   sys.error("ASCON_PLATFORM must be fpga or asic; use scripts/spinal/generate.sh"))
-val targetRoot = if (Set("fpga", "asic")(platform)) bundleRoot / platform
+val targetRoot = if (Set("fpga", "asic")(platform)) bundleRoot
   else sys.error("ASCON_PLATFORM must be fpga or asic")
 val buildRoot = sys.env.get("ASCON_BUNDLE_BUILD_ROOT")
   .map(path => file(path).getCanonicalFile)

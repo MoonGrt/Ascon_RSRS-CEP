@@ -9,9 +9,9 @@ if [[ $# -lt 1 || ( "$1" != fpga && "$1" != asic ) ]]; then
   exit 2
 fi
 platform=$1
-target_root="$bundle_root/$platform"
+target_root="$bundle_root"
 generated_dir=${2:-"$ASCON_BUNDLE_BUILD_ROOT/$platform/generated"}
-firmware_prefix=${3:-"$bundle_root/firmware/prebuilt/ascon"}
+firmware_prefix=${3:-"$bundle_root/prebuild/firmware/ascon"}
 if [[ -n "${JAVA_HOME:-}" ]]; then
   export PATH="$JAVA_HOME/bin:$PATH"
 fi
@@ -23,7 +23,9 @@ for lane in 0 1 2 3; do
   fi
 done
 
-if [[ ! -f "$target_root/rtl/verilog/ascon/ascon_rsrs_cep.sv" ||
+if [[ ! -f "$target_root/rtl/spinal/AsconSoc.scala" ||
+      ! -f "$target_root/rtl/spinal/AsconTight.scala" ||
+      ! -f "$target_root/rtl/verilog/ascon/ascon_rsrs_cep.sv" ||
       ! -f "$target_root/rtl/verilog/ascon/component.sv" ||
       ! -f "$target_root/rtl/verilog/lbus.sv" ]]; then
   printf 'The standalone RTL dependencies are incomplete.\n' >&2
